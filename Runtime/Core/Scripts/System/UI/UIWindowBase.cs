@@ -1,5 +1,4 @@
-﻿using System;
-using UnityEngine;
+﻿using UnityEngine;
 
 namespace EmptyFrame.Core
 {
@@ -11,32 +10,22 @@ namespace EmptyFrame.Core
         #region 生命周期
 
         /// <summary>
-        /// 窗口创建时调用
+        /// 窗口实例创建后调用一次
         /// </summary>
         public virtual void OnCreate() { }
 
         /// <summary>
-        /// 窗口进入显示过渡阶段时调用
-        /// </summary>
-        public virtual void OnShowing(Action onComplete) => onComplete?.Invoke();
-
-        /// <summary>
-        /// 窗口显示完成时调用
+        /// 窗口每次打开时调用
         /// </summary>
         public virtual void OnShow() { }
 
         /// <summary>
-        /// 窗口隐藏时调用
+        /// 窗口每次关闭时调用
         /// </summary>
-        public virtual void OnHide() { }
+        public virtual void OnClose() { }
 
         /// <summary>
-        /// 窗口进入隐藏过渡阶段时调用
-        /// </summary>
-        public virtual void OnHiding(Action onComplete) => onComplete?.Invoke();
-
-        /// <summary>
-        /// 窗口销毁前调用
+        /// 窗口实例销毁前调用一次
         /// </summary>
         public virtual void OnRelease() { }
 

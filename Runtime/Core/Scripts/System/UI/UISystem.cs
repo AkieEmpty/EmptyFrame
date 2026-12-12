@@ -34,10 +34,10 @@ namespace EmptyFrame.Core
         #endregion
 
         #region UI窗口操作
+
         /// <summary>
         /// 获取指定类型的UI窗口实例
         /// </summary>
-        /// <typeparam name="T">窗口类型</typeparam>
         /// <returns>窗口实例；不存在时返回 null</returns>
         public static T Get<T>() where T : UIWindowBase
         {
@@ -59,36 +59,30 @@ namespace EmptyFrame.Core
             module.OpenAsync(callback);
         }
         /// <summary>
-        /// 隐藏窗口
-        /// </summary>
-        public static bool Hide<T>() where T : UIWindowBase
-        {
-            return module.Hide<T>();
-        }
-        /// <summary>
         /// 关闭窗口
         /// </summary>
         public static void Close<T>() where T : UIWindowBase
         {
-             module.Close<T>();
+            module.Close<T>();
         }
         /// <summary>
-        /// 关闭所有窗口并清空导航栈
+        /// 关闭所有当前打开的窗口并清空导航历史
         /// </summary>
         public static void CloseAll()
         {
             module.CloseAll();
         }
         /// <summary>
-        /// 打开导航窗口：隐藏当前栈顶窗口，打开新窗口并入栈
+        /// 打开目标导航窗口，成功后关闭当前窗口并入栈
         /// </summary>
-        public static void Push<T>() where T : UIWindowBase
+        public static bool Push<T>() where T : UIWindowBase
         {
-            module.Push<T>();
+            return module.Push<T>();
         }
         /// <summary>
-        /// 异步打开导航窗口：隐藏当前栈顶窗口，打开新窗口并入栈
+        /// 异步打开目标导航窗口，成功后关闭当前窗口并入栈
         /// </summary>
+        /// <param name="callback">目标窗口打开成功后回调，打开失败时参数为 null</param>
         public static void PushAsync<T>(Action<T> callback) where T : UIWindowBase
         {
             module.PushAsync(callback);
@@ -96,9 +90,9 @@ namespace EmptyFrame.Core
         /// <summary>
         /// 返回上一个导航窗口
         /// </summary>
-        public static void Pop()
+        public static bool Pop()
         {
-            module.Pop();
+            return module.Pop();
         }
         #endregion
 
@@ -131,8 +125,6 @@ namespace EmptyFrame.Core
             string windowKey = typeof(T).Name;
             UnregisterDefinition(windowKey);
         }
-
-      
         
         #endregion
     }

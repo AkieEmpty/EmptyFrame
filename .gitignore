@@ -9,6 +9,7 @@
 /[Bb]uild/
 /[Bb]uilds/
 /[Ll]ogs/
+/[Bb]ackup/
 /[Uu]ser[Ss]ettings/
 *.log
 
@@ -73,3 +74,10 @@ crashlytics-build.properties
 # Temporary auto-generated Android Assets
 /[Aa]ssets/[Ss]treamingAssets/aa.meta
 /[Aa]ssets/[Ss]treamingAssets/aa/*
+
+# Local Codely configuration and generated context files
+/.codely-cli/
+/.codely/
+/mem-log/
+/Runtime/Core/Scripts/System/UI/.codely-cli/
+/Runtime/Core/Scripts/System/UI/.codely/

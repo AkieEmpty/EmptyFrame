@@ -51,15 +51,6 @@ namespace EmptyFrame.Core
             Refresh();
         }
 
-        /// <summary>
-        /// 清空该层级的所有窗口
-        /// </summary>
-        public void ClearWindows()
-        {
-            windowList.Clear();
-            Refresh();
-        }
-
         #endregion
 
         #region 层级显示
