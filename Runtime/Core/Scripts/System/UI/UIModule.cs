@@ -15,9 +15,14 @@ namespace EmptyFrame.Core
 
         private UIWindowManager windowManager;
         private UINavigationController navigationController;
+        private Canvas canvas;
+        private RectTransform rootRectTransform;
 
         public void Init(UISystemSetting setting)
         {
+            canvas = GetComponent<Canvas>();
+            rootRectTransform = transform as RectTransform;
+
             for (int i = 0; i < layers.Length; i++) layers[i].Init();
 
             windowManager = new UIWindowManager();
@@ -82,6 +87,31 @@ namespace EmptyFrame.Core
         public void UnregisterDefinition(string windowKey)
         {
             windowManager.UnregisterDefinition(windowKey);
+        }
+        
+        public bool TryScreenPointToLocalPoint(Vector2 screenPosition, out Vector2 localPosition, Camera uiCamera = null)
+        {
+            Camera currentCamera;
+
+            if (canvas.renderMode == RenderMode.ScreenSpaceOverlay)
+            {
+                currentCamera = uiCamera;
+
+                if (currentCamera == null)
+                {
+                    LogSystem.Warning("Screen Space - Overlay 模式下需要传入 UI Camera。");
+                }
+            }
+            else
+            {
+                currentCamera = canvas.worldCamera;
+            }
+
+            return RectTransformUtility.ScreenPointToLocalPointInRectangle(
+                rootRectTransform,
+                screenPosition,
+                currentCamera,
+                out localPosition);
         }
     }
 }

@@ -95,7 +95,7 @@ namespace EmptyFrame.Core
             return module.Pop();
         }
         #endregion
-
+        
         #region UI窗口注册
         
         /// <summary>
@@ -124,6 +124,21 @@ namespace EmptyFrame.Core
         {
             string windowKey = typeof(T).Name;
             UnregisterDefinition(windowKey);
+        }
+        
+        #endregion
+
+        #region 工具
+        
+        /// <summary>
+        /// 将屏幕坐标转换为 UI 根节点的局部坐标
+        /// </summary>
+        /// <param name="uiCamera">
+        /// 非覆盖模式下该参数由 Canvas 提供,无需传入
+        /// </param>
+        public static bool TryScreenPointToLocalPoint(Vector2 screenPosition, out Vector2 localPosition, Camera uiCamera = null)
+        {
+            return module.TryScreenPointToLocalPoint(screenPosition,out localPosition,uiCamera);
         }
         
         #endregion
